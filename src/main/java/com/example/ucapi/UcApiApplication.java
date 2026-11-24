@@ -8,6 +8,10 @@ public class UcApiApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(UcApiApplication.class, args);
+
+
 	}
+
+
 
 }
