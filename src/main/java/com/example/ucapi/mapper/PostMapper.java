@@ -22,6 +22,16 @@ public interface PostMapper {
             """)
     Post findById(Integer postId);
 
+    // キーワード検索(タイトルか本文に含まれる投稿。ILIKE は大文字・小文字を区別しない LIKE)
+    @Select("""
+            SELECT p.post_id, p.user_id, u.username, p.title, p.content, p.created_at, p.updated_at
+            FROM posts p JOIN users u ON p.user_id = u.user_id
+            WHERE p.title ILIKE '%' || #{keyword} || '%'
+               OR p.content ILIKE '%' || #{keyword} || '%'
+            ORDER BY p.created_at DESC
+            """)
+    List<Post> search(String keyword);
+
     @Insert("INSERT INTO posts (user_id, title, content) VALUES (#{userId}, #{title}, #{content})")
     @Options(useGeneratedKeys = true, keyProperty = "postId", keyColumn = "post_id")
     void insert(Post post);

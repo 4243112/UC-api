@@ -18,10 +18,10 @@ import java.util.List;
 public class PostController {
     private final PostService postService;
 
-    // 一覧(ログイン不要)
+    // 一覧(ログイン不要)。?keyword=xxx を付けると検索
     @GetMapping
-    public List<Post> list() {
-        return postService.findAll();
+    public List<Post> list(@RequestParam(required = false) String keyword) {
+        return postService.findAll(keyword);
     }
 
     // 1件取得(ログイン不要)

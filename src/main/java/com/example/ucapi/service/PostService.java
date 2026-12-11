@@ -7,6 +7,7 @@ import com.example.ucapi.exception.PostNotFoundException;
 import com.example.ucapi.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import com.example.ucapi.util.NgWordFilter;
 
 import java.util.List;
 
@@ -14,9 +15,14 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PostService {
     private final PostRepository postRepository;
+    private final NgWordFilter ngWordFilter;
 
-    public List<Post> findAll() {
-        return postRepository.findAll();
+    // keyword が空なら全件、入っていれば検索
+    public List<Post> findAll(String keyword) {
+        if (keyword == null || keyword.isBlank()) {
+            return postRepository.findAll();
+        }
+        return postRepository.search(keyword.trim());
     }
 
     public Post findById(Integer postId) {
@@ -30,16 +36,16 @@ public class PostService {
     public Post create(Integer userId, PostRequest req) {
         Post post = new Post();
         post.setUserId(userId);
-        post.setTitle(req.getTitle());
-        post.setContent(req.getContent());
+        post.setTitle(ngWordFilter.filter(req.getTitle()));
+        post.setContent(ngWordFilter.filter(req.getContent()));
         postRepository.save(post);              // ここで post.postId に採番された値が入る
         return findById(post.getPostId());      // 投稿者名や日時を含めて返す
     }
 
     public Post update(Integer userId, Integer postId, PostRequest req) {
         Post post = findOwnPost(userId, postId);
-        post.setTitle(req.getTitle());
-        post.setContent(req.getContent());
+        post.setTitle(ngWordFilter.filter(req.getTitle()));
+        post.setContent(ngWordFilter.filter(req.getContent()));
         postRepository.update(post);
         return findById(postId);
     }
