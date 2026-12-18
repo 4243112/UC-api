@@ -32,6 +32,6 @@ public class AuthController {
     // トークンの動作確認用:ログイン中のユーザーを返す(トークンなしだと401)
     @GetMapping("/me")
     public MeResponse me(@AuthenticationPrincipal CustomUserDetails user) {
-        return new MeResponse(user.getUserId(), user.getUsername());
+        return new MeResponse(user.getUserId(), user.getUsername(), user.getIcon());
     }
 }

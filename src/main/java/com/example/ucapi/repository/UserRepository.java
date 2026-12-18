@@ -12,4 +12,7 @@ public class UserRepository {
 
     public void save(User user) { userMapper.insert(user); }
     public User findByUsername(String username) { return userMapper.findByUsername(username); }
+
+    public void updateUsername(Integer userId, String username) { userMapper.updateUsername(userId, username); }
+    public void updateIcon(Integer userId, String icon) { userMapper.updateIcon(userId, icon); }
 }

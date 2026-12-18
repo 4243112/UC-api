@@ -9,7 +9,7 @@ import java.util.List;
 public interface CommentMapper {
     // ある投稿のコメント一覧(古い順 = 会話の流れ順)
     @Select("""
-            SELECT c.comment_id, c.post_id, c.user_id, u.username, c.content, c.created_at
+            SELECT c.comment_id, c.post_id, c.user_id, u.username, u.icon AS user_icon, c.content, c.created_at
             FROM comments c JOIN users u ON c.user_id = u.user_id
             WHERE c.post_id = #{postId}
             ORDER BY c.created_at ASC, c.comment_id ASC
@@ -17,7 +17,7 @@ public interface CommentMapper {
     List<Comment> findByPostId(Integer postId);
 
     @Select("""
-            SELECT c.comment_id, c.post_id, c.user_id, u.username, c.content, c.created_at
+            SELECT c.comment_id, c.post_id, c.user_id, u.username, u.icon AS user_icon, c.content, c.created_at
             FROM comments c JOIN users u ON c.user_id = u.user_id
             WHERE c.comment_id = #{commentId}
             """)

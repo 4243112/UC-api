@@ -18,4 +18,5 @@ public class PostRepository {
     public void update(Post post) { postMapper.update(post); }
     public void delete(Integer postId) { postMapper.delete(postId); }
     public List<Post> search(String keyword) { return postMapper.search(keyword); }
+    public List<Post> findByUserId(Integer userId) { return postMapper.findByUserId(userId); }
 }
